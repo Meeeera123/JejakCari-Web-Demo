@@ -6,36 +6,32 @@
 <title>JejakCari – Demonstration</title>
 <meta name="description" content="A demonstration of JejakCari, a missing-person reporting prototype, for a master's thesis study on usability.">
 <style>
-  :root {
-    --bg: #161412; --text: #ece6dc; --muted: #a39b8f; --faint: #6e675d;
-    --rule: #2e2a25; --accent: #e0b25c;
-  }
+  :root { --bg: #f7f6f2; --text: #1f2421; --muted: #5d6661; --faint: #858c87; --rule: #d9d6cc; --accent: #2d6a4f; }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.65 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 600px; margin: 0 auto; padding: 72px 24px 56px; }
-  .mark { display: flex; align-items: baseline; gap: 12px; margin: 0 0 56px; }
-  .mark b { font-size: 15px; letter-spacing: .02em; font-weight: 600; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 64px 24px 56px; }
+  .mark { display: flex; align-items: baseline; gap: 12px; margin: 0 0 48px; }
+  .mark b { font-size: 15px; font-weight: 600; }
   .mark span { font-size: 13px; color: var(--faint); }
-  h1 { font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; margin: 0 0 20px; }
+  h1 { font-size: 32px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; margin: 0 0 20px; }
   .intro { color: var(--muted); margin: 0 0 14px; font-size: 17px; }
-  .intro em { color: var(--text); font-style: normal; }
-  .section { margin-top: 56px; }
-  .label { font-size: 13px; color: var(--faint); letter-spacing: .02em; margin: 0 0 4px; }
-  .item {
-    display: grid; grid-template-columns: 1fr; gap: 2px; padding: 20px 0;
-    border-top: 1px solid var(--rule); color: inherit; text-decoration: none;
-  }
+  .intro strong { color: var(--text); font-weight: 600; }
+  .section { margin-top: 48px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 6px; }
+  .item { display: block; padding: 22px 0; border-top: 1px solid var(--rule); color: inherit; text-decoration: none; }
   .item:last-child { border-bottom: 1px solid var(--rule); }
-  .item strong { font-size: 18px; font-weight: 600; color: var(--text); }
-  .item:hover strong { color: var(--accent); }
-  .item span { color: var(--muted); font-size: 15px; }
+  .item .title { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .item .title strong { font-size: 18px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .item .open { font-size: 14px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .item p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .item:hover .title strong { text-decoration-thickness: 2px; }
   .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .foot { margin-top: 40px; font-size: 13px; color: var(--faint); line-height: 1.6; }
-  @media (max-width: 480px) { .wrap { padding: 48px 20px 40px; } h1 { font-size: 28px; } .mark { margin-bottom: 40px; } }
+  @media (max-width: 480px) { .wrap { padding: 48px 20px 40px; } h1 { font-size: 26px; } .mark { margin-bottom: 36px; } }
 </style>
 </head>
 <body>
@@ -44,17 +40,17 @@
 
   <h1>A prototype for reporting missing persons</h1>
   <p class="intro">JejakCari lets the public share sightings of missing persons and follow verified cases in their area. Every report is reviewed by a person before any action is taken.</p>
-  <p class="intro">This demonstration accompanies a master's thesis study on the usability of the application, carried out by <em>Nur Syameera</em>. The data shown is sample data only.</p>
+  <p class="intro">This demonstration accompanies a master's thesis study on the usability of the application, carried out by <strong>Nur Syameera</strong>. The data shown is sample data only.</p>
 
   <div class="section">
     <p class="label">Participation</p>
     <a class="item" href="app/">
-      <strong>1. Use the application</strong>
-      <span>Sign in with any email and password, browse the sample cases, set an alert area and report a sample sighting.</span>
+      <div class="title"><strong>1. Use the application</strong><span class="open">Open &rarr;</span></div>
+      <p>Sign in with any email and password, browse the sample cases, set an alert area and report a sample sighting.</p>
     </a>
     <a class="item" href="questionnaire/">
-      <strong>2. Complete the questionnaire</strong>
-      <span>Fourteen statements and one open question about your experience. Please answer after using the application.</span>
+      <div class="title"><strong>2. Complete the questionnaire</strong><span class="open">Open &rarr;</span></div>
+      <p>Fourteen statements and one open question about your experience. Please answer after using the application.</p>
     </a>
   </div>
 
