@@ -33,14 +33,38 @@
   <meta name="theme-color" content="#F6F4EF">
   <link rel="manifest" href="manifest.json">
 <style>
-  /* Demo-only link to the questionnaire. Lives outside the Flutter app. */
-  .demo-questionnaire {
+  /* Demo-only questionnaire panel. Lives outside the Flutter app. */
+  .demo-q-open {
     position: fixed; right: 12px; bottom: 72px; z-index: 9999;
-    background: #0f766e; color: #fff; text-decoration: none;
-    font: 600 13px/1 system-ui, sans-serif; padding: 10px 14px;
-    border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+    background: #0f766e; color: #fff; border: 0; cursor: pointer;
+    font: 600 14px/1 system-ui, -apple-system, sans-serif; padding: 12px 16px;
+    border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.3);
   }
-  .demo-questionnaire:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .demo-q-open:focus-visible, .demo-q-close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .demo-q-panel {
+    position: fixed; right: 12px; bottom: 132px; z-index: 10000;
+    width: min(400px, calc(100vw - 24px)); height: min(600px, 75vh);
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35); display: flex; flex-direction: column;
+  }
+  .demo-q-panel[hidden] { display: none; }
+  .demo-q-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; background: #0f766e; color: #fff;
+    font: 600 15px/1.2 system-ui, -apple-system, sans-serif;
+  }
+  .demo-q-close {
+    background: transparent; border: 0; color: #fff; cursor: pointer;
+    font-size: 26px; line-height: 1; padding: 0 4px;
+  }
+  .demo-q-panel iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  @media (max-width: 600px) {
+    .demo-q-panel {
+      right: 0; left: 0; top: 0; bottom: 0; width: 100%; height: 100%;
+      border-radius: 0; height: 100dvh;
+    }
+    .demo-q-open { bottom: 16px; right: 16px; }
+  }
 </style>
 </head>
 <body style="margin:0; background:#F6F4EF">
@@ -53,6 +77,35 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
-<a class="demo-questionnaire" href="../questionnaire/" target="_blank" rel="noopener">Questionnaire</a>
+<button class="demo-q-open" id="demoQOpen" type="button" aria-expanded="false" aria-controls="demoQPanel">Questionnaire</button>
+<div class="demo-q-panel" id="demoQPanel" role="dialog" aria-modal="false" aria-label="SUS questionnaire" hidden>
+  <div class="demo-q-head">
+    <span>SUS questionnaire</span>
+    <button class="demo-q-close" id="demoQClose" type="button" aria-label="Close questionnaire">&times;</button>
+  </div>
+  <iframe id="demoQFrame" title="SUS questionnaire" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdvMni61cWHUSYvx7IzT2iuY8sNEME2-P9m5KTATbvR52u32A/viewform?embedded=true" allow="clipboard-write"></iframe>
+</div>
+<script>
+(function () {
+  var open = document.getElementById('demoQOpen');
+  var panel = document.getElementById('demoQPanel');
+  var close = document.getElementById('demoQClose');
+  var frame = document.getElementById('demoQFrame');
+  function show() {
+    if (!frame.getAttribute('src')) frame.setAttribute('src', frame.getAttribute('data-src'));
+    panel.hidden = false;
+    open.setAttribute('aria-expanded', 'true');
+    close.focus();
+  }
+  function hide() {
+    panel.hidden = true;
+    open.setAttribute('aria-expanded', 'false');
+    open.focus();
+  }
+  open.addEventListener('click', function () { panel.hidden ? show() : hide(); });
+  close.addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) hide(); });
+})();
+</script>
 </body>
 </html>
