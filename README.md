@@ -7,5 +7,5 @@ A web demo of the JejakCari app, with the questionnaire. It uses **sample data o
 
 ## Signing in
 
-- **Participant:** create an account with any email and a password of at least 8 characters, or sign in with any email and password.
-- **Administrator:** sign in with an email ending in `@admin.demo` (for example `reviewer@admin.demo`) and any password. Administrators can review reports, publish cases, and see the audit log.
+- **Participant:** create an account with an email and a password of at least 8 characters, then sign in with them. Accounts are saved only in the browser that made them, so an account made on another computer or in a private window does not exist here.
+- **Administrator:** email `admin@admin.demo`, password `jejakcari-demo`. Administrators can review reports, publish cases, and see the audit log.
