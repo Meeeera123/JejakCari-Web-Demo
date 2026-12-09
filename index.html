@@ -3,64 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JejakCari – Demo by Nur Syameera</title>
-<meta name="description" content="A demo of JejakCari, a missing-person reporting prototype, built for a master's thesis study.">
+<title>JejakCari demo</title>
 <style>
-  :root {
-    --paper: #f6f3ee; --ink: #1d2328; --muted: #63707a; --rule: #d9d3c8;
-    --accent: #1f5f5b; --accent-ink: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #15191c; --ink: #ece8e1; --muted: #9ba6ae; --rule: #2c353b; --accent: #7fc6bf; --accent-ink: #0f1517; }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--paper); color: var(--ink); }
-  body { font: 17px/1.6 Georgia, "Times New Roman", serif; -webkit-font-smoothing: antialiased; }
-  main { max-width: 640px; margin: 0 auto; padding: 56px 24px 64px; }
-  .eyebrow { font: 600 12px/1 system-ui, -apple-system, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
-  h1 { font-size: 40px; line-height: 1.1; font-weight: 700; margin: 0 0 20px; letter-spacing: -.01em; }
+  body { margin: 0; background: #fff; color: #222; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 540px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 22px; margin: 0 0 16px; font-weight: 600; }
   p { margin: 0 0 16px; }
-  .lede { font-size: 20px; line-height: 1.5; color: var(--ink); }
-  .by { color: var(--muted); font-style: italic; }
-  hr { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
-  h2 { font: 700 13px/1 system-ui, -apple-system, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-  ol { padding: 0; margin: 0; list-style: none; counter-reset: step; }
-  ol li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); }
-  ol li:last-child { border-bottom: 1px solid var(--rule); }
-  ol li::before { content: counter(step); font: 600 15px/1.6 system-ui, -apple-system, sans-serif; color: var(--accent); }
-  ol li strong { display: block; font-weight: 700; margin-bottom: 2px; }
-  ol li span { color: var(--muted); font-size: 16px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
-  .btn { font: 600 15px/1 system-ui, -apple-system, sans-serif; text-decoration: none; padding: 14px 20px; border-radius: 6px; }
-  .btn-primary { background: var(--accent); color: var(--accent-ink); }
-  .btn-quiet { color: var(--ink); border: 1px solid var(--rule); }
-  .btn:hover { opacity: .9; }
-  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .note { font: 14px/1.5 system-ui, -apple-system, sans-serif; color: var(--muted); margin-top: 40px; }
-  @media (max-width: 480px) { h1 { font-size: 32px; } .lede { font-size: 18px; } main { padding: 40px 20px 48px; } }
+  ul { padding: 0; margin: 0 0 24px; list-style: none; }
+  li { margin: 0 0 12px; }
+  a { color: #0b5cad; }
+  .small { color: #666; font-size: 14px; }
 </style>
 </head>
 <body>
 <main>
-  <p class="eyebrow">Demo · Sample data only</p>
-  <h1>JejakCari</h1>
-  <p class="lede">JejakCari is a prototype for reporting missing people. It lets the public share sightings and follow verified cases in their area, and a person reviews every report before anything happens.</p>
-  <p class="by">Built by Nur Syameera as part of a master's thesis on how easy the app is to use.</p>
-
-  <hr>
-
-  <h2>How to take part</h2>
-  <ol>
-    <li><div><strong>Try the app</strong><span>Sign in with any email and password. Browse the sample cases, set an alert area and report a sample sighting.</span></div></li>
-    <li><div><strong>Answer the questionnaire</strong><span>Fourteen short statements and one open question, about your experience. Answer it after you have tried the app.</span></div></li>
-  </ol>
-
-  <div class="actions">
-    <a class="btn btn-primary" href="app/">Try the app</a>
-    <a class="btn btn-quiet" href="questionnaire/">Questionnaire</a>
-  </div>
-
-  <p class="note">Every name, place and case in the demo is invented. Your questionnaire answers are submitted through the form, not this site.</p>
+  <h1>JejakCari demo</h1>
+  <p>Hi, I'm Nur Syameera. JejakCari is a prototype I built for my master's thesis, a missing-person reporting app. I'm testing how easy it is to use.</p>
+  <p>Please try the app first, then fill in the questionnaire.</p>
+  <ul>
+    <li><a href="app/">Open the app</a> (sign in with any email and password)</li>
+    <li><a href="questionnaire/">Open the questionnaire</a></li>
+  </ul>
+  <p class="small">Everything in the demo is sample data. Names, places and cases are invented.</p>
 </main>
 </body>
 </html>
