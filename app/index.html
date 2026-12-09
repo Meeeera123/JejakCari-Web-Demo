@@ -32,6 +32,16 @@
   <title>JejakCari</title>
   <meta name="theme-color" content="#F6F4EF">
   <link rel="manifest" href="manifest.json">
+<style>
+  /* Demo-only link to the questionnaire. Lives outside the Flutter app. */
+  .demo-questionnaire {
+    position: fixed; right: 12px; bottom: 12px; z-index: 9999;
+    background: #0f766e; color: #fff; text-decoration: none;
+    font: 600 13px/1 system-ui, sans-serif; padding: 10px 14px;
+    border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+  .demo-questionnaire:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+</style>
 </head>
 <body style="margin:0; background:#F6F4EF">
   <!--
@@ -43,5 +53,6 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script src="flutter_bootstrap.js" async></script>
+<a class="demo-questionnaire" href="../questionnaire/" target="_blank" rel="noopener">Questionnaire</a>
 </body>
 </html>
