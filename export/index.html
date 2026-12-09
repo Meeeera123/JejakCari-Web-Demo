@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JejakCari – Export demo data</title>
+<style>
+  :root { color-scheme: light dark; --accent: #0f766e; }
+  body { font-family: system-ui, sans-serif; max-width: 680px; margin: 0 auto; padding: 24px 16px; line-height: 1.5; }
+  button { background: var(--accent); color: #fff; border: 0; padding: 12px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  textarea { width: 100%; height: 240px; font-family: ui-monospace, monospace; font-size: 12px; }
+  .note { opacity: 0.75; font-size: 0.95em; }
+  table { border-collapse: collapse; margin: 12px 0; }
+  td, th { border: 1px solid #8884; padding: 4px 10px; text-align: left; }
+</style>
+</head>
+<body>
+  <p><a href="../">← Back</a></p>
+  <h1>Export demo data</h1>
+  <p class="note">This page reads what the demo saved in <strong>this browser</strong> (accounts, alert areas and sighting reports). Nothing is sent to a server. Photographs are never saved.</p>
+  <table id="counts"></table>
+  <p><button id="download" disabled>Download PostgreSQL script (.sql)</button></p>
+  <p class="note">Load it into PostgreSQL with: <code>psql -d your_database -f jejakcari-demo-data.sql</code></p>
+  <textarea id="preview" readonly></textarea>
+
+<script>
+// The demo app stores its data in localStorage under "flutter.<key>", the
+// same origin as this page, so this page can read it directly.
+const KEYS = { accounts: 'demo_accounts', sightings: 'demo_sightings', areas: 'demo_alert_areas' };
+
+// shared_preferences on the web stores each value as a JSON string, so the
+// list is encoded twice. Decode until we have the list itself.
+function read(key) {
+  try {
+    let value = JSON.parse(localStorage.getItem('flutter.' + key) || '[]');
+    while (typeof value === 'string') value = JSON.parse(value);
+    return Array.isArray(value) ? value : [];
+  } catch (e) { return []; }
+}
+
+// PostgreSQL string literal: double any single quote, and NULL for missing values.
+function lit(v) {
+  if (v === null || v === undefined || v === '') return 'NULL';
+  if (typeof v === 'boolean') return v ? 'TRUE' : 'FALSE';
+  if (typeof v === 'number') return String(v);
+  return "'" + String(v).replace(/\u0000/g, '').replace(/'/g, "''") + "'";
+}
+function ts(v) { return v ? lit(v) + '::timestamptz' : 'NULL'; }
+
+function buildSql() {
+  const accounts = read(KEYS.accounts);
+  const areas = read(KEYS.areas);
+  const sightings = read(KEYS.sightings);
+  const out = [];
+  out.push('-- JejakCari demo data, exported from the web demo (sample data only).');
+  out.push('BEGIN;');
+  out.push(`CREATE TABLE IF NOT EXISTS demo_accounts (
+  email TEXT PRIMARY KEY,
+  full_name TEXT,
+  role TEXT NOT NULL DEFAULT 'public',
+  created_at TIMESTAMPTZ
+);`);
+  out.push(`CREATE TABLE IF NOT EXISTS demo_alert_areas (
+  email TEXT NOT NULL,
+  state TEXT NOT NULL,
+  district TEXT NOT NULL,
+  PRIMARY KEY (email, state, district)
+);`);
+  out.push(`CREATE TABLE IF NOT EXISTS demo_sightings (
+  sighting_id INTEGER PRIMARY KEY,
+  reference TEXT UNIQUE NOT NULL,
+  email TEXT,
+  case_id INTEGER,
+  case_name TEXT,
+  consent BOOLEAN NOT NULL DEFAULT FALSE,
+  seen_datetime TEXT,
+  approx_location TEXT,
+  clothing TEXT,
+  direction TEXT,
+  capture_method TEXT,
+  status_code TEXT,
+  created_at TIMESTAMPTZ
+);`);
+  for (const a of accounts) {
+    out.push(`INSERT INTO demo_accounts (email, full_name, role, created_at) VALUES (${lit(a.email)}, ${lit(a.full_name)}, ${lit(a.role || 'public')}, ${ts(a.created_at)}) ON CONFLICT (email) DO NOTHING;`);
+  }
+  for (const a of areas) {
+    out.push(`INSERT INTO demo_alert_areas (email, state, district) VALUES (${lit(a.email)}, ${lit(a.state)}, ${lit(a.district)}) ON CONFLICT DO NOTHING;`);
+  }
+  for (const s of sightings) {
+    out.push(`INSERT INTO demo_sightings (sighting_id, reference, email, case_id, case_name, consent, seen_datetime, approx_location, clothing, direction, capture_method, status_code, created_at) VALUES (${lit(s.sighting_id)}, ${lit(s.reference)}, ${lit(s.email)}, ${lit(s.case_id)}, ${lit(s.case_name)}, ${lit(!!s.consent)}, ${lit(s.seen_datetime)}, ${lit(s.approx_location)}, ${lit(s.clothing)}, ${lit(s.direction)}, ${lit(s.capture_method)}, ${lit(s.status_code)}, ${ts(s.created_at)}) ON CONFLICT (reference) DO NOTHING;`);
+  }
+  out.push('COMMIT;');
+  return { sql: out.join('\n') + '\n', counts: { accounts: accounts.length, areas: areas.length, sightings: sightings.length } };
+}
+
+const { sql, counts } = buildSql();
+document.getElementById('counts').innerHTML =
+  '<tr><th>Table</th><th>Rows</th></tr>' +
+  `<tr><td>Accounts</td><td>${counts.accounts}</td></tr>` +
+  `<tr><td>Alert areas</td><td>${counts.areas}</td></tr>` +
+  `<tr><td>Sighting reports</td><td>${counts.sightings}</td></tr>`;
+document.getElementById('preview').value = sql;
+const btn = document.getElementById('download');
+btn.disabled = false;
+btn.onclick = () => {
+  const blob = new Blob([sql], { type: 'application/sql' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'jejakcari-demo-data.sql';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+</script>
+</body>
+</html>
