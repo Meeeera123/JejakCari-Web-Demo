@@ -33615,7 +33615,7 @@ a3=A.b6Q(k.h(0,"photo_link"))
 a4=A.b([],n)
 k=A.b6Q(k.h(0,"photo_link"))
 if(k!=null)a4.push(k)
-p.push(A.P(["case_id",j,"full_name",i,"age",h,"sex",g,"state",f,"district",e,"last_seen_location",d,"last_seen_datetime",c,"description",b,"clothing",a,"status",a0,"returned_reason",a1,"submitted_by",a2,"official_notice",!1,"matching_authorized",!1,"image",a3,"images",a4,"photos_waiting",A.b([],n)],m,l))}q=p
+p.push(A.P(["case_id",j,"full_name",i,"age",h,"sex",g,"state",f,"district",e,"last_seen_location",d,"last_seen_datetime",c,"description",b,"clothing",a,"status",a0,"returned_reason",a1,"submitted_by",a2,"official_notice",!1,"matching_authorized",!0,"image",a3,"images",a4,"photos_waiting",A.b([],n)],m,l))}q=p
 s=1
 break
 case 1:return A.p(q,r)}})
@@ -34042,13 +34042,14 @@ o=A.lu(a1,i,g)
 o.n(0,"case_id",a4)
 o.n(0,"status","pending")
 o.n(0,"official_notice",!1)
-o.n(0,"matching_authorized",!1)
+f=a1.h(0,"matching_authorized")
+o.n(0,"matching_authorized",f==null?!0:f)
 o.n(0,"image",a2)
-f=t.s
-e=A.b([],f)
-if(a2!=null)e.push(a2)
-o.n(0,"images",e)
-o.n(0,"photos_waiting",A.b([],f))
+p=t.s
+f=A.b([],p)
+if(a2!=null)f.push(a2)
+o.n(0,"images",f)
+o.n(0,"photos_waiting",A.b([],p))
 f0=o
 f1="submitted_by"
 s=79
