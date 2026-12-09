@@ -69,6 +69,45 @@
     .demo-q-open { bottom: 16px; right: 16px; }
   }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.js"></script>
+<script>
+// Face descriptions for the demo's photo search. The photograph is read in the
+// browser only; nothing is sent to a server to do this.
+window.jcFace = (function () {
+  var MODEL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/model';
+  var ready = null;
+  function load() {
+    if (!ready) {
+      ready = Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(MODEL),
+        faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL),
+        faceapi.nets.faceRecognitionNet.loadFromUri(MODEL)
+      ]);
+    }
+    return ready;
+  }
+  function image(dataUrl) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('image')); };
+      img.src = dataUrl;
+    });
+  }
+  // Resolves to a JSON array of 128 numbers for the largest face, or null if none.
+  async function describe(dataUrl) {
+    await load();
+    var img = await image(dataUrl);
+    var found = await faceapi
+      .detectSingleFace(img, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 }))
+      .withFaceLandmarks(true)
+      .withFaceDescriptor();
+    if (!found) return null;
+    return JSON.stringify(Array.from(found.descriptor));
+  }
+  return { describe: describe };
+})();
+</script>
 </head>
 <body style="margin:0; background:#F6F4EF">
   <!--
