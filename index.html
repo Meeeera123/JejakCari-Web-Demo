@@ -3,78 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JejakCari – Demo</title>
+<title>JejakCari – Demo by Nur Syameera</title>
+<meta name="description" content="A demo of JejakCari, a missing-person reporting prototype, built for a master's thesis study.">
 <style>
   :root {
-    --bg: #f4f7f6; --card: #ffffff; --ink: #14213d; --muted: #5b6b7a;
-    --accent: #0f766e; --accent-soft: #e6f4f2; --line: #dde5e3;
+    --paper: #f6f3ee; --ink: #1d2328; --muted: #63707a; --rule: #d9d3c8;
+    --accent: #1f5f5b; --accent-ink: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1a1f; --card: #172830; --ink: #e8f1ef; --muted: #9fb3ad; --accent: #5fd0c4; --accent-soft: #1d3a3c; --line: #24414a; }
+    :root { --paper: #15191c; --ink: #ece8e1; --muted: #9ba6ae; --rule: #2c353b; --accent: #7fc6bf; --accent-ink: #0f1517; }
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5; min-height: 100vh;
-  }
-  main { max-width: 620px; margin: 0 auto; padding: 48px 20px 40px; }
-  .badge {
-    display: inline-block; background: var(--accent-soft); color: var(--accent);
-    font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-    padding: 6px 10px; border-radius: 999px;
-  }
-  h1 { font-size: 34px; line-height: 1.15; margin: 16px 0 8px; letter-spacing: -.02em; }
-  .lead { color: var(--muted); margin: 0 0 32px; }
-  .card {
-    display: flex; gap: 16px; align-items: flex-start;
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 20px; margin-bottom: 14px; text-decoration: none; color: inherit;
-    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-  }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); border-color: var(--accent); }
-  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  .icon {
-    flex: 0 0 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
-    display: grid; place-items: center;
-  }
-  .icon svg { width: 22px; height: 22px; }
-  .card h2 { font-size: 18px; margin: 2px 0 4px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .go { margin-left: auto; color: var(--accent); font-size: 20px; align-self: center; }
-  .foot { margin-top: 32px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 480px) { h1 { font-size: 28px; } main { padding-top: 32px; } }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 17px/1.6 Georgia, "Times New Roman", serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 640px; margin: 0 auto; padding: 56px 24px 64px; }
+  .eyebrow { font: 600 12px/1 system-ui, -apple-system, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  h1 { font-size: 40px; line-height: 1.1; font-weight: 700; margin: 0 0 20px; letter-spacing: -.01em; }
+  p { margin: 0 0 16px; }
+  .lede { font-size: 20px; line-height: 1.5; color: var(--ink); }
+  .by { color: var(--muted); font-style: italic; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
+  h2 { font: 700 13px/1 system-ui, -apple-system, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+  ol { padding: 0; margin: 0; list-style: none; counter-reset: step; }
+  ol li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  ol li:last-child { border-bottom: 1px solid var(--rule); }
+  ol li::before { content: counter(step); font: 600 15px/1.6 system-ui, -apple-system, sans-serif; color: var(--accent); }
+  ol li strong { display: block; font-weight: 700; margin-bottom: 2px; }
+  ol li span { color: var(--muted); font-size: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+  .btn { font: 600 15px/1 system-ui, -apple-system, sans-serif; text-decoration: none; padding: 14px 20px; border-radius: 6px; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-quiet { color: var(--ink); border: 1px solid var(--rule); }
+  .btn:hover { opacity: .9; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .note { font: 14px/1.5 system-ui, -apple-system, sans-serif; color: var(--muted); margin-top: 40px; }
+  @media (max-width: 480px) { h1 { font-size: 32px; } .lede { font-size: 18px; } main { padding: 40px 20px 48px; } }
 </style>
 </head>
 <body>
 <main>
-  <span class="badge">Demo</span>
+  <p class="eyebrow">Demo · Sample data only</p>
   <h1>JejakCari</h1>
-  <p class="lead">Help find missing people. This demo uses sample data only: every name, place and case is invented.</p>
+  <p class="lede">JejakCari is a prototype for reporting missing people. It lets the public share sightings and follow verified cases in their area, and a person reviews every report before anything happens.</p>
+  <p class="by">Built by Nur Syameera as part of a master's thesis on how easy the app is to use.</p>
 
-  <a class="card" href="app/">
-    <span class="icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-    </span>
-    <div>
-      <h2>Try the app</h2>
-      <p>Sign in with any email and password, browse sample cases, set alert areas and report a sample sighting.</p>
-    </div>
-    <span class="go" aria-hidden="true">→</span>
-  </a>
+  <hr>
 
-  <a class="card" href="questionnaire/">
-    <span class="icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
-    </span>
-    <div>
-      <h2>Questionnaire</h2>
-      <p>The System Usability Scale (SUS) questionnaire. Answer it after you have tried the app.</p>
-    </div>
-    <span class="go" aria-hidden="true">→</span>
-  </a>
+  <h2>How to take part</h2>
+  <ol>
+    <li><div><strong>Try the app</strong><span>Sign in with any email and password. Browse the sample cases, set an alert area and report a sample sighting.</span></div></li>
+    <li><div><strong>Answer the questionnaire</strong><span>Fourteen short statements and one open question, about your experience. Answer it after you have tried the app.</span></div></li>
+  </ol>
 
-  <p class="foot">Your answers to the questionnaire go through the form, not this site.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="app/">Try the app</a>
+    <a class="btn btn-quiet" href="questionnaire/">Questionnaire</a>
+  </div>
+
+  <p class="note">Every name, place and case in the demo is invented. Your questionnaire answers are submitted through the form, not this site.</p>
 </main>
 </body>
 </html>
