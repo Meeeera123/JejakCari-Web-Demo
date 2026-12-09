@@ -5,18 +5,76 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JejakCari – Demo</title>
 <style>
-  :root { color-scheme: light dark; --accent: #0f766e; }
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 24px 16px; line-height: 1.5; }
-  a.card { display: block; border: 1px solid #8884; border-radius: 12px; padding: 16px; margin: 12px 0; text-decoration: none; color: inherit; }
-  a.card strong { color: var(--accent); }
-  .note { opacity: 0.75; font-size: 0.95em; }
+  :root {
+    --bg: #f4f7f6; --card: #ffffff; --ink: #14213d; --muted: #5b6b7a;
+    --accent: #0f766e; --accent-soft: #e6f4f2; --line: #dde5e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1a1f; --card: #172830; --ink: #e8f1ef; --muted: #9fb3ad; --accent: #5fd0c4; --accent-soft: #1d3a3c; --line: #24414a; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5; min-height: 100vh;
+  }
+  main { max-width: 620px; margin: 0 auto; padding: 48px 20px 40px; }
+  .badge {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px;
+  }
+  h1 { font-size: 34px; line-height: 1.15; margin: 16px 0 8px; letter-spacing: -.02em; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  .card {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px; margin-bottom: 14px; text-decoration: none; color: inherit;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); border-color: var(--accent); }
+  .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .icon {
+    flex: 0 0 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center;
+  }
+  .icon svg { width: 22px; height: 22px; }
+  .card h2 { font-size: 18px; margin: 2px 0 4px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .go { margin-left: auto; color: var(--accent); font-size: 20px; align-self: center; }
+  .foot { margin-top: 32px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 480px) { h1 { font-size: 28px; } main { padding-top: 32px; } }
 </style>
 </head>
 <body>
-  <h1>JejakCari – Demo</h1>
-  <p class="note">Sample data only. Every name, place and case here is invented.</p>
-  <a class="card" href="app/"><strong>Try the app</strong><br>Sign in with any email and password, browse sample cases, set alert areas and report a sample sighting.</a>
-  <a class="card" href="questionnaire/"><strong>Questionnaire</strong><br>The System Usability Scale (SUS) questionnaire about the app.</a>
-  <a class="card" href="export/"><strong>Export demo data</strong><br>Download what was saved in this browser as a PostgreSQL script.</a>
+<main>
+  <span class="badge">Demo</span>
+  <h1>JejakCari</h1>
+  <p class="lead">Help find missing people. This demo uses sample data only: every name, place and case is invented.</p>
+
+  <a class="card" href="app/">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+    </span>
+    <div>
+      <h2>Try the app</h2>
+      <p>Sign in with any email and password, browse sample cases, set alert areas and report a sample sighting.</p>
+    </div>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
+
+  <a class="card" href="questionnaire/">
+    <span class="icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+    </span>
+    <div>
+      <h2>Questionnaire</h2>
+      <p>The System Usability Scale (SUS) questionnaire. Answer it after you have tried the app.</p>
+    </div>
+    <span class="go" aria-hidden="true">→</span>
+  </a>
+
+  <p class="foot">Your answers to the questionnaire go through the form, not this site.</p>
+</main>
 </body>
 </html>
