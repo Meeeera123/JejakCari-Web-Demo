@@ -5,26 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JejakCari demo</title>
 <style>
-  body { margin: 0; background: #fff; color: #222; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 540px; margin: 0 auto; padding: 48px 20px; }
-  h1 { font-size: 22px; margin: 0 0 16px; font-weight: 600; }
-  p { margin: 0 0 16px; }
-  ul { padding: 0; margin: 0 0 24px; list-style: none; }
-  li { margin: 0 0 12px; }
-  a { color: #0b5cad; }
-  .small { color: #666; font-size: 14px; }
+  body { margin: 0; background: #121a1f; color: #e6ecef; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 56px 20px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 18px; }
+  p { margin: 0 0 14px; color: #b9c4ca; }
+  .by { color: #8d9aa2; font-size: 15px; }
+  .list { margin: 32px 0 0; border-top: 1px solid #2a3740; }
+  .row { display: block; padding: 18px 0; border-bottom: 1px solid #2a3740; text-decoration: none; color: inherit; }
+  .row strong { display: block; color: #e6ecef; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #4c8f8a; }
+  .row span { display: block; color: #8d9aa2; font-size: 15px; margin-top: 2px; }
+  .row:hover strong { text-decoration-color: #7fc6bf; }
+  .row:focus-visible { outline: 2px solid #7fc6bf; outline-offset: 4px; }
+  .foot { margin-top: 28px; color: #6f7c84; font-size: 14px; }
+  @media (max-width: 480px) { main { padding: 40px 18px; } h1 { font-size: 22px; } }
 </style>
 </head>
 <body>
 <main>
   <h1>JejakCari demo</h1>
   <p>Hi, I'm Nur Syameera. JejakCari is a prototype I built for my master's thesis, a missing-person reporting app. I'm testing how easy it is to use.</p>
-  <p>Please try the app first, then fill in the questionnaire.</p>
-  <ul>
-    <li><a href="app/">Open the app</a> (sign in with any email and password)</li>
-    <li><a href="questionnaire/">Open the questionnaire</a></li>
-  </ul>
-  <p class="small">Everything in the demo is sample data. Names, places and cases are invented.</p>
+  <p class="by">Please try the app first, then fill in the questionnaire.</p>
+
+  <div class="list">
+    <a class="row" href="app/">
+      <strong>Try the app</strong>
+      <span>Sign in with any email and password, browse the sample cases and report a sample sighting.</span>
+    </a>
+    <a class="row" href="questionnaire/">
+      <strong>Questionnaire</strong>
+      <span>Fourteen statements and one open question, about your experience.</span>
+    </a>
+  </div>
+
+  <p class="foot">Every name, place and case in the demo is invented. Your answers go through the form, not this site.</p>
 </main>
 </body>
 </html>
