@@ -60,7 +60,7 @@
   .demo-q-panel iframe { flex: 1; width: 100%; border: 0; background: #fff; }
   /* Wide screens: the app keeps the left side while the questionnaire is open. */
   @media (min-width: 761px) {
-    body.q-open flt-glass-pane { right: var(--q-w, 0px) !important; }
+    body.q-open flutter-view { width: calc(100% - var(--q-w, 0px)) !important; }
   }
   /* Phones and narrow windows: the questionnaire fills the screen. */
   @media (max-width: 760px) {
