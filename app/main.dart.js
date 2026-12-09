@@ -33525,7 +33525,7 @@ case 1:return A.p(q,r)}})
 return A.q($async$Br,r)},
 b6Q(a){var s=A.cB("/d/([^/]+)/",!1),r=s.o2(A.k(a==null?"":a))
 if(r==null)return null
-return"https://drive.google.com/thumbnail?id="+A.k(r.b[1])+"&sz=w800"},
+return"https://lh3.googleusercontent.com/d/"+A.k(r.b[1])+"=w800"},
 vR(){var s=0,r=A.r(t.b5),q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7
 var $async$vR=A.t(function(a8,a9){if(a8===1)return A.o(a9,r)
 for(;;)switch(s){case 0:s=3
